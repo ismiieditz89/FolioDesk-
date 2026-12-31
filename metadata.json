@@ -1,0 +1,6 @@
+{
+  "name": "FolioDesk",
+  "description": "A desktop-grade multi-format e-book reader supporting EPUB, PDF, MOBI, AZW3, FB2, CBZ, CBR, TXT, Markdown, HTML, RTF, and DOCX with highlights, read-aloud, ambient focus audio, reading statistics, and Windows .exe packaging.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,40 @@
+{
+  "appId": "com.foliodesk.reader",
+  "productName": "FolioDesk",
+  "directories": {
+    "output": "release"
+  },
+  "files": [
+    "dist/**/*",
+    "electron/**/*",
+    "package.json"
+  ],
+  "win": {
+    "signAndEditExecutable": false,
+    "target": [
+      { "target": "nsis", "arch": ["x64"] },
+      { "target": "portable", "arch": ["x64"] }
+    ],
+    "artifactName": "FolioDesk-${version}-${target}.${ext}"
+  },
+  "nsis": {
+    "oneClick": false,
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "shortcutName": "FolioDesk Reader"
+  },
+  "fileAssociations": [
+    { "ext": "epub", "name": "EPUB E-Book", "role": "Viewer" },
+    { "ext": "pdf", "name": "PDF Document", "role": "Viewer" },
+    { "ext": "mobi", "name": "Mobipocket E-Book", "role": "Viewer" },
+    { "ext": "azw3", "name": "Kindle AZW3 E-Book", "role": "Viewer" },
+    { "ext": "azw", "name": "Kindle AZW E-Book", "role": "Viewer" },
+    { "ext": "fb2", "name": "FictionBook 2.0", "role": "Viewer" },
+    { "ext": "cbz", "name": "Comic Book Archive", "role": "Viewer" },
+    { "ext": "txt", "name": "Plain Text Book", "role": "Viewer" },
+    { "ext": "md", "name": "Markdown Document", "role": "Viewer" },
+    { "ext": "rtf", "name": "Rich Text Document", "role": "Viewer" },
+    { "ext": "docx", "name": "Word Document", "role": "Viewer" }
+  ]
+}

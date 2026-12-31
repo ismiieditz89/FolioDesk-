@@ -1,0 +1,53 @@
+name: Build FolioDesk Windows .exe
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - master
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows-exe:
+    runs-on: windows-latest
+    env:
+      CSC_IDENTITY_AUTO_DISCOVERY: false
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm install --legacy-peer-deps
+
+      - name: Install Electron packager
+        run: npm install --save-dev electron electron-builder --legacy-peer-deps
+
+      - name: Build Electron bundle (relative paths for offline .exe)
+        run: npm run build:electron
+
+      - name: Package Windows .exe (Installer + Portable)
+        run: npx electron-builder --win nsis portable --config electron-builder.json --publish never
+
+      - name: Upload Windows .exe Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: FolioDesk-Windows-EXE
+          path: release/*.exe
+          retention-days: 90
+
+      - name: Publish Free GitHub Release (on tag push)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: release/*.exe
+          generate_release_notes: true
